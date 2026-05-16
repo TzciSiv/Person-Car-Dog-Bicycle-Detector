@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Models
+models/yolo11m.pt
+models/*.pth
+models/*.onnx
+
+# Dataset files
+voc_yolo_subset/images/*
+!voc_yolo_subset/images/.gitkeep
+voc_yolo_subset/labels/*
+!voc_yolo_subset/labels/.gitkeep
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

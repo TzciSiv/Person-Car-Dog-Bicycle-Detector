@@ -1,0 +1,12 @@
+path: /home/shareef/Assignment4/App/data/voc_yolo_subset
+
+train: images/train
+val: images/val
+test: images/test
+
+nc: 4
+names:
+  - person
+  - car
+  - dog
+  - bicycle

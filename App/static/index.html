@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Person, Car, Dog &amp; Bicycle Detector</title>
+  <link rel="stylesheet" href="/static/css/styles.css?v=14">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">YOLO object detection</p>
+        <h1>Person, Car, Dog &amp; Bicycle Detector</h1>
+      </div>
+      <div class="status-pill" id="statusText" role="status" aria-live="polite">Ready</div>
+    </header>
+
+    <section class="workspace" aria-label="Object detection workspace">
+      <aside class="sample-panel" aria-label="Sample images">
+        <div class="panel-heading">
+          <h2>Samples</h2>
+          <span>Built-in tests</span>
+        </div>
+
+        <div class="sample-list" id="sampleList">
+          <button class="sample-card" type="button" data-src="/static/samples/VOC2007_test_000010.jpg" data-name="Person sample" aria-pressed="false">
+            <img src="/static/samples/VOC2007_test_000010.jpg" alt="">
+            <span>
+              <strong>Person</strong>
+              <small>Single subject</small>
+            </span>
+          </button>
+
+          <button class="sample-card" type="button" data-src="/static/samples/VOC2007_test_000004.jpg" data-name="Car sample" aria-pressed="false">
+            <img src="/static/samples/VOC2007_test_000004.jpg" alt="">
+            <span>
+              <strong>Car</strong>
+              <small>Traffic scene</small>
+            </span>
+          </button>
+
+          <button class="sample-card" type="button" data-src="/static/samples/VOC2007_test_000037.jpg" data-name="Dog sample" aria-pressed="false">
+            <img src="/static/samples/VOC2007_test_000037.jpg" alt="">
+            <span>
+              <strong>Dog</strong>
+              <small>Animal test</small>
+            </span>
+          </button>
+
+          <button class="sample-card" type="button" data-src="/static/samples/VOC2007_test_000015.jpg" data-name="Bicycle sample" aria-pressed="false">
+            <img src="/static/samples/VOC2007_test_000015.jpg" alt="">
+            <span>
+              <strong>Bicycle</strong>
+              <small>Bike target</small>
+            </span>
+          </button>
+
+          <button class="sample-card" type="button" data-src="/static/samples/VOC2007_test_000001.jpg" data-name="Person and dog sample" aria-pressed="false">
+            <img src="/static/samples/VOC2007_test_000001.jpg" alt="">
+            <span>
+              <strong>Person + Dog</strong>
+              <small>Mixed scene</small>
+            </span>
+          </button>
+
+          <button class="sample-card" type="button" data-src="/static/samples/VOC2007_test_000038.jpg" data-name="Person and bicycle sample" aria-pressed="false">
+            <img src="/static/samples/VOC2007_test_000038.jpg" alt="">
+            <span>
+              <strong>Person + Bicycle</strong>
+              <small>Street test</small>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <form class="control-panel" id="inferForm" enctype="multipart/form-data">
+        <div class="panel-heading">
+          <h2>Input</h2>
+          <span id="fileName">JPG, PNG, JPEG, or BMP</span>
+        </div>
+
+        <label class="dropzone media-frame input-frame" id="dropzone" for="imageInput">
+          <input class="file-input" type="file" id="imageInput" name="image" accept="image/*">
+          <img id="previewImg" alt="">
+          <div class="dropzone-content" id="previewEmpty">
+            <span class="dropzone-icon" aria-hidden="true">+</span>
+            <span class="dropzone-title">Upload image</span>
+            <span class="dropzone-text">Drop or choose a file</span>
+          </div>
+        </label>
+
+        <div class="settings-grid" aria-label="Prediction settings">
+          <label class="range-control" for="confInput">
+            <span>
+              Confidence
+              <strong id="confValue">0.25</strong>
+            </span>
+            <input type="range" id="confInput" name="conf" min="0.01" max="1" step="0.01" value="0.25">
+          </label>
+
+          <label class="range-control" for="iouInput">
+            <span>
+              IoU
+              <strong id="iouValue">0.70</strong>
+            </span>
+            <input type="range" id="iouInput" name="iou" min="0" max="0.95" step="0.01" value="0.70">
+          </label>
+        </div>
+
+        <button class="predict-button" type="submit" id="predictBtn">Predict</button>
+        <p class="helper-text" id="messageText">Choose an image to begin.</p>
+      </form>
+
+      <section class="result-panel" aria-label="Prediction results">
+        <div class="panel-heading">
+          <h2>Result</h2>
+          <span id="detectionCount">0 detections</span>
+        </div>
+
+        <div class="result-frame">
+          <img id="annotatedImg" alt="">
+          <div class="result-empty" id="resultEmpty">
+            <span aria-hidden="true">[]</span>
+            <p>No result yet.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="detTable">
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Confidence</th>
+                <th>xmin</th>
+                <th>ymin</th>
+                <th>xmax</th>
+                <th>ymax</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="empty-row">
+                <td colspan="6">No detections yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js?v=9"></script>
+</body>
+</html>

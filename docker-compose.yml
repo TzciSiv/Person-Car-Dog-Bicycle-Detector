@@ -1,0 +1,14 @@
+services:
+  yolo-detector:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      YOLO_MODEL: /app/models/best.pt
+      DEVICE: cpu
+      CONF: "0.25"
+      IOU: "0.7"
+    volumes:
+      - ./models:/app/models:ro
+      - ./App/static/uploads:/app/App/static/uploads
+      - ./App/static/results:/app/App/static/results

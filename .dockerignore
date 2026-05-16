@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+
+# Keep Docker builds app-only. Training and model artifacts stay local.
+models/
+runs/
+voc_yolo_subset/
+train/
+check_cuda.py
+
+.git/
+.venv/
+venv/
