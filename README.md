@@ -5,18 +5,6 @@ The browser page is `App/static/index.html`.
 
 ## Training Result
 
-The trained model used by the app is:
-
-```text
-models/best.pt
-```
-
-Training output is stored in:
-
-```text
-runs/voc_ft
-```
-
 Final validation metrics from `runs/voc_ft/results.csv` at epoch 100:
 
 | Metric | Value |
